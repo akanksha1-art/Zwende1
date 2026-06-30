@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Shiprocket × Zwende — Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#EFE7DA;color:#241A12;-webkit-font-smoothing:antialiased;line-height:1.5;}
+a{text-decoration:none;color:inherit;}
+
+:root{
+  --cream:#FBF6EE; --terra:#B5512C; --terra-d:#8A3A1C; --terra-l:#F4E3D7;
+  --ink:#241A12; --gray:#7A6A5C; --border:#E7D9C5;
+  --green:#3F6B45; --gl:#E7EFE2; --gold:#C99A4D; --gold-l:#F8EDD9;
+}
+
+.wrap{max-width:880px;margin:30px auto;background:var(--cream);border-radius:16px;overflow:hidden;box-shadow:0 10px 50px rgba(36,26,18,.16);}
+
+/* HERO */
+.hero{background:var(--ink);padding:34px 42px 28px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(181,81,44,.4),transparent 55%);}
+.hero-inner{position:relative;}
+.pill{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 13px;border-radius:100px;font-size:11px;font-weight:600;color:#fff;margin-bottom:13px;}
+.pill span{color:var(--gold);}
+.hero h1{font-family:'Fraunces',serif;font-size:27px;font-weight:700;color:#fff;line-height:1.22;letter-spacing:-.3px;margin-bottom:10px;max-width:600px;}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+.hero p{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;max-width:600px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px;}
+.stat-i{text-align:left;}
+.stat-n{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--gold);}
+.stat-l{font-size:9.5px;color:rgba(255,255,255,.45);margin-top:1px;}
+
+/* BODY */
+.sec{padding:22px 42px;}
+.sec.warm{background:var(--terra-l);}
+.sec.cream{background:var(--cream);}
+.dv{height:1px;background:var(--border);}
+.stag{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--terra);margin-bottom:5px;}
+.stitle{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.2px;margin-bottom:8px;line-height:1.25;}
+.ssub{font-size:12.5px;color:var(--gray);line-height:1.65;margin-bottom:14px;}
+
+/* PAIN GRID compact */
+.pain-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.pain{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px;}
+.pain-t{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.3;}
+.pain-d{font-size:10.3px;color:var(--gray);line-height:1.5;margin-bottom:6px;}
+.pain-fix{font-size:10px;font-weight:700;color:var(--terra-d);}
+
+/* PRODUCT compact grid */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.pc{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:11px;}
+.pc-name{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.pc-badge{font-size:8px;font-weight:700;color:#7A5A1F;background:var(--gold-l);padding:1px 6px;border-radius:100px;margin-left:4px;}
+.pc-desc{font-size:10.2px;color:var(--gray);line-height:1.5;margin-bottom:5px;}
+.pc-imp{font-size:9px;font-weight:700;color:var(--terra-d);}
+
+/* WhatsApp/Anon block */
+.eb{background:var(--ink);border-radius:10px;padding:14px 16px;margin-top:4px;}
+.eb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.eb-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:8px 10px;}
+.eb-t{font-size:10.5px;font-weight:700;color:#fff;margin-bottom:2px;}
+.eb-d{font-size:9.6px;color:rgba(255,255,255,.5);line-height:1.45;}
+
+/* VS comparison */
+.vs-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;margin-top:4px;}
+.vsb{border-radius:9px;padding:12px 14px;}
+.vsb.us{background:linear-gradient(160deg,#fff,var(--terra-l));border:1.5px solid #E3B89B;}
+.vsb.them{background:#F2EDE3;border:1.5px solid #E2D8C8;}
+.vsb-h{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.vsi{font-size:10.3px;color:#3a2c1f;line-height:1.5;margin-bottom:3px;}
+.them .vsi{color:#7a6a5c;}
+
+/* Case studies inline */
+.case-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.case{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:11px;}
+.case-brand{font-size:11.5px;font-weight:700;color:var(--ink);}
+.case-cat{font-size:8.5px;color:var(--terra-d);font-weight:600;margin-bottom:5px;}
+.case-stats{display:flex;gap:6px;margin:5px 0;}
+.case-stat{flex:1;background:var(--ink);border-radius:5px;text-align:center;padding:5px 2px;}
+.case-n{font-size:11px;font-weight:800;color:var(--gold);}
+.case-l{font-size:7px;color:rgba(255,255,255,.4);}
+.case-d{font-size:9.6px;color:var(--gray);line-height:1.4;}
+
+/* Timeline */
+.tl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.tl{background:#fff;border:1.5px solid var(--border);border-left:3px solid var(--terra);border-radius:8px;padding:10px;}
+.tl-n{font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--terra-d);}
+.tl-t{font-size:10.8px;font-weight:700;color:var(--ink);margin:3px 0 3px;}
+.tl-d{font-size:9.4px;color:var(--gray);line-height:1.4;}
+
+/* CTA + footer */
+.cta-box{background:var(--ink);border-radius:11px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;}
+.cta-t{font-family:'Fraunces',serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:3px;}
+.cta-s{font-size:10.3px;color:rgba(255,255,255,.5);line-height:1.5;max-width:380px;}
+.cta-btn{background:var(--terra);color:#fff;font-size:11.5px;font-weight:700;padding:10px 18px;border-radius:100px;white-space:nowrap;}
+
+.footer{background:var(--ink);border-top:3px solid var(--terra);padding:18px 42px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+.foot-l{font-size:10px;color:rgba(255,255,255,.4);line-height:1.5;}
+.foot-r{text-align:right;}
+.foot-name{font-size:12.5px;font-weight:700;color:#fff;}
+.foot-role{font-size:9.5px;color:rgba(255,255,255,.4);margin-bottom:3px;}
+.foot-line{font-size:11px;color:var(--gold);}
+
+@media(max-width:760px){
+  .wrap{margin:0;border-radius:0;}
+  .sec,.hero,.footer{padding-left:20px;padding-right:20px;}
+  .stats,.pain-row,.pg,.eb-grid,.vs-g,.case-row,.tl-row{grid-template-columns:1fr 1fr;}
+  .cta-box{flex-direction:column;align-items:flex-start;}
+  .footer{flex-direction:column;align-items:flex-start;}
+  .foot-r{text-align:left;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">For <span>&nbsp;Zwende</span>&nbsp;— Handcrafted, Personalized, One-of-a-Kind</div>
+    <h1>Every Zwende piece is made for one person. <em>Your growth stack should be too.</em></h1>
+    <p>One ecosystem — checkout, retention, ads, logistics — connected into a single customer graph. Built for occasion-driven, highly personalized D2C gifting at Zwende's scale.</p>
+    <div class="stats">
+      <div class="stat-i"><div class="stat-n">145K+</div><div class="stat-l">Active Merchants</div></div>
+      <div class="stat-i"><div class="stat-n">42M+</div><div class="stat-l">Consumer Network</div></div>
+      <div class="stat-i"><div class="stat-n">97M+</div><div class="stat-l">Txns in H1 FY26</div></div>
+      <div class="stat-i"><div class="stat-n">620M+</div><div class="stat-l">Txns for AI Training</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<div class="sec">
+  <div class="stag">The Gaps</div>
+  <h2 class="stitle">Where Zwende's personalized, occasion-led catalogue leaks margin today</h2>
+  <div class="pain-row">
+    <div class="pain">
+      <div class="pain-t">Custom orders on COD</div>
+      <div class="pain-d">An engraved nameplate can't be resold if it RTOs — every unverified COD order is a high-stakes bet.</div>
+      <div class="pain-fix">→ Smart COD + PAD</div>
+    </div>
+    <div class="pain">
+      <div class="pain-t">"Will it reach in time?"</div>
+      <div class="pain-d">Rakhi, anniversaries, housewarmings — buyers abandon without a confident delivery date.</div>
+      <div class="pain-fix">→ EDD + Hyperlocal</div>
+    </div>
+    <div class="pain">
+      <div class="pain-t">Catalogue, browsed blind</div>
+      <div class="pain-d">1000s of gifting SKUs — most visitors research and leave with no contact captured.</div>
+      <div class="pain-fix">→ Anonymous User ID</div>
+    </div>
+    <div class="pain">
+      <div class="pain-t">One-time gift buyer</div>
+      <div class="pain-d">A 1st anniversary buyer is a near-certain repeat buyer — but nothing brings them back.</div>
+      <div class="pain-fix">→ WhatsApp Journeys</div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- PRODUCTS -->
+<div class="sec warm">
+  <div class="stag">What We Bring</div>
+  <h2 class="stitle">Checkout · WhatsApp Marketing (Engage 360) · AI Shopping Agent</h2>
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-name">📅 EDD Checkout</div>
+      <div class="pc-desc">"Get it by Wed — before Rakhi" on the PDP, from live data across 42 courier partners.</div>
+      <div class="pc-imp">12–22% CVR lift · 75.3% accuracy</div>
+    </div>
+    <div class="pc">
+      <div class="pc-name">🛡️ Smart COD + PAD</div>
+      <div class="pc-desc">AI risk-scores every COD order; Pay After Delivery debits only once it's delivered.</div>
+      <div class="pc-imp">30–45% RTO cut</div>
+    </div>
+    <div class="pc">
+      <div class="pc-name">⚡ Hyperlocal<span class="pc-badge">Add-on</span></div>
+      <div class="pc-desc">Next-day delivery shown beside Standard at checkout, prepaid-only — saves last-minute gifting sales.</div>
+      <div class="pc-imp">Optional, not bundled</div>
+    </div>
+    <div class="pc">
+      <div class="pc-name">📢 WhatsApp Journeys</div>
+      <div class="pc-desc">Occasion-anniversary reminders, festive blasts, cart recovery via Engage 360.</div>
+      <div class="pc-imp">98% open rate · 7x ROAS</div>
+    </div>
+    <div class="pc">
+      <div class="pc-name">👤 Anonymous User ID</div>
+      <div class="pc-desc">Matches anonymous visitors via 80M+ cookies; re-engage on WhatsApp at ~₹0.50 vs ₹150–280 retargeting.</div>
+      <div class="pc-imp">56%+ ID rate</div>
+    </div>
+    <div class="pc">
+      <div class="pc-name">🤖 AI Shopping Agent</div>
+      <div class="pc-desc">Gifting concierge — recommends by recipient/occasion, guides personalization, converts on WhatsApp.</div>
+      <div class="pc-imp">60–70% query deflection</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="sec">
+  <div class="stag">Why Shiprocket, Not Piecemeal</div>
+  <h2 class="stitle">One customer graph, instead of five disconnected tools</h2>
+  <div class="vs-g">
+    <div class="vsb us">
+      <div class="vsb-h">✅ With Shiprocket Martech</div>
+      <div class="vsi">✓ RTO risk feeds directly into ad audience exclusions</div>
+      <div class="vsi">✓ WhatsApp journeys trigger off real delivery events</div>
+      <div class="vsi">✓ COD verification, EDD and AOV upsell in one checkout</div>
+      <div class="vsi">✓ One dashboard across acquisition, conversion, retention</div>
+    </div>
+    <div class="vsb them">
+      <div class="vsb-h" style="color:#8a7a6a;">🚫 Running Tools Separately</div>
+      <div class="vsi">✗ Ads re-target RTO-prone buyers — no exclusion signal</div>
+      <div class="vsi">✗ WhatsApp tool broadcasts blind to delivery dates</div>
+      <div class="vsi">✗ Checkout, COD verification, AOV upsell — 3 vendors</div>
+      <div class="vsi">✗ No single view of what's driving (or killing) margin</div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- CASE STUDIES -->
+<div class="sec warm">
+  <div class="stag">Proof, Not Just Promises</div>
+  <h2 class="stitle">Craft, gifting &amp; lifestyle D2C peers, using these exact products</h2>
+  <div class="case-row">
+    <div class="case">
+      <div class="case-cat">Personal Care / Gifting</div>
+      <div class="case-brand">Ghar Soaps</div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="case-n">27%</div><div class="case-l">Anon. ID'd</div></div>
+        <div class="case-stat"><div class="case-n">6x</div><div class="case-l">Campaign ROAS</div></div>
+      </div>
+      <div class="case-d">Engage 360 turned anonymous gift-research traffic into an owned WhatsApp channel.</div>
+    </div>
+    <div class="case">
+      <div class="case-cat">Heritage / Craft-Led</div>
+      <div class="case-brand">Shesha Ayurveda</div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="case-n">22%</div><div class="case-l">Revenue Growth</div></div>
+        <div class="case-stat"><div class="case-n">13%</div><div class="case-l">Lower CPC</div></div>
+      </div>
+      <div class="case-d">Geo-targeted ads + Engage 360 journeys + checkout optimization, post-virality scale-up.</div>
+    </div>
+    <div class="case">
+      <div class="case-cat">Beauty &amp; Personal Care</div>
+      <div class="case-brand">Suroskie</div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="case-n">8.5x</div><div class="case-l">Direct ROAS</div></div>
+        <div class="case-stat"><div class="case-n">20.8%</div><div class="case-l">Festive Growth</div></div>
+      </div>
+      <div class="case-d">AI Calling + Checkout + Engage 360 drove full-funnel festive results.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="sec">
+  <div class="stag">If Zwende Says Yes</div>
+  <h2 class="stitle">First 30 days — plug-and-play, no disruption</h2>
+  <div class="tl-row">
+    <div class="tl"><div class="tl-n">Week 1</div><div class="tl-t">Data Walkthrough</div><div class="tl-d">Map products against Zwende's real order &amp; traffic numbers.</div></div>
+    <div class="tl"><div class="tl-n">Week 2</div><div class="tl-t">Checkout + EDD Live</div><div class="tl-d">Native install. Existing gateways stay as-is.</div></div>
+    <div class="tl"><div class="tl-n">Week 3</div><div class="tl-t">Smart COD + PAD</div><div class="tl-d">RTO risk scoring begins from day one of go-live.</div></div>
+    <div class="tl"><div class="tl-n">Week 4</div><div class="tl-t">Engage 360 Journeys</div><div class="tl-d">Occasion-calendar &amp; anonymous-ID journeys configured.</div></div>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <div class="cta-t">See it live, not just on slides</div>
+      <div class="cta-s">EDD, one-click checkout, Smart COD, PAD &amp; the Hyperlocal add-on — all live on our demo storefront.</div>
+    </div>
+    <a href="https://fastrr-checkout.myshopify.com" target="_blank" class="cta-btn">🛍️ Open Demo Storefront →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="foot-l">Shiprocket · Gurugram, Haryana<br>Confidential — prepared for Zwende · June 2026</div>
+  <div class="foot-r">
+    <div class="foot-name">Akanksha Tanwar</div>
+    <div class="foot-role">Business Development — Shiprocket Martech</div>
+    <div class="foot-line">📧 akanksha1@pickrr.com &nbsp;·&nbsp; 📞 +91 82086 69118</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
